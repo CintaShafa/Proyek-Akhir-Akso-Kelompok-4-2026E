@@ -1,0 +1,53 @@
+{
+  "kelompok": 4,
+  "anggota": [
+    [
+      "Cinta Shafa Salsabila",
+      "26031554068"
+    ],
+    [
+      "Dinda Anastasia Simarmata",
+      "26031554006"
+    ],
+    [
+      "Muhammad Khasan Nasrullah",
+      "26031554138"
+    ]
+  ],
+  "konfig": {
+    "seed": 4417,
+    "n_file": 300,
+    "delay_ms": [
+      40,
+      140
+    ],
+    "ukuran_kb": [
+      20,
+      90
+    ],
+    "n_gambar": 400,
+    "sisi_gambar": 160,
+    "ambang": 120,
+    "worker": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "ulangan": 5,
+    "metode_start": "spawn",
+    "mode_uji_cepat": false
+  },
+  "konfig_id": "1644f360",
+  "spek": {
+    "python": "3.14.4",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "cpu_logis": 18,
+    "cpu_fisik": 9,
+    "ram_gb": 8.2,
+    "gil_aktif": true
+  }
+}

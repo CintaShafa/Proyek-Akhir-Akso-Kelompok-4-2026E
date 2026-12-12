@@ -1,0 +1,41 @@
+{
+  "waktu": "2026-12-06T22:24:59",
+  "sidik": "f0448b5a989f",
+  "hipotesis": {
+    "W1-V2": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.5,
+      "alasan": "Thread bisa berjalan bergantian saat satu thread menunggu respons server, jadi waktu tunggu 4 worker tumpang tindih"
+    },
+    "W1-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.0,
+      "alasan": "Waktu tunggu juga tumpang tindih antarproses, tetapi membuat proses baru butuh waktu sehingga sedikit lebih lambat dari thread"
+    },
+    "W1-V4": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.6,
+      "alasan": "Saat satu task menunggu (await), event loop langsung menjalankan task lain tanpa biaya context switch yang besar"
+    },
+    "W2-V2": {
+      "prediksi": "sama",
+      "speedup_4_worker": 1.0,
+      "alasan": "Akibat GIL pada proses CPU-bound (Python murni), keempat thread W2 berjalan bergantian di satu core (tidak paralel), sehingga waktunya sama dengan V1."
+    },
+    "W2-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.0,
+      "alasan": "4 process punya GIL sendiri, jadi perhitungan berjalan paralel di 4 core dan lebih cepat dari V1, dengan overhead spawn dan pengiriman data."
+    },
+    "W2-V4a": {
+      "prediksi": "sama",
+      "speedup_4_worker": 1.0,
+      "alasan": "Event loop hanya satu thread dan coroutine hanya berpindah di titik await, sedangkan perhitungan tidak pernah await, jadi 4 coroutine tetap berjalan berurutan dan hasilnya sama dengan V1."
+    },
+    "W2-V4b": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 2.8,
+      "alasan": "run_in_executor memindahkan hitungan ke process pool sehingga paralel, tetapi ada biaya tambahan untuk mengirim data antarproses"
+    }
+  }
+}
