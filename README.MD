@@ -98,8 +98,7 @@ Layanan e-learning kampus menjalankan dua job malam: mengunduh ratusan file tuga
 
 3. Buka folder itu di VS Code (`code .`), buka notebook, dan pilih kernel `.venv`.
 
-4. Jalankan sel dari atas ke bawah. Untuk hasil akhir, pastikan `"mode_uji_cepat": False` di sel `KONFIG`. Eksperimen penuh berjalan sekitar 40 sampai 45 menit (estimasi notebook: 45 menit). Jangan memakai laptop untuk pekerjaan lain selama eksperimen, colok charger, dan tutup aplikasi lain.
-
+4. Jalankan sel dari atas ke bawah. Untuk hasil akhir, pastikan `"mode_uji_cepat": False` di sel `KONFIG`. Eksperimen penuh berjalan sekitar 40 menit. Jangan memakai laptop untuk pekerjaan lain selama eksperimen dan tutup aplikasi lain. Disarankan memasang charger; eksperimen kami sendiri dijalankan dengan baterai (lihat bagian Spesifikasi mesin eksperimen).
 ### Uji coba cepat (untuk demo)
 
 Untuk melihat program berjalan tanpa menunggu 45 menit, ubah `"mode_uji_cepat": True` di sel `KONFIG`, lalu kecilkan beban, misalnya `n_file` dan `n_gambar` menjadi 20, `sisi_gambar` menjadi 64, dan `ulangan` menjadi 1. Daftar worker tetap harus memuat 1, 2, 4, 8, 16.
@@ -122,7 +121,7 @@ Metode `forkserver` (default Linux sejak Python 3.14) sengaja tidak dipakai kare
 
 ### Spesifikasi mesin eksperimen
 
-Python 3.14.4 (GIL aktif) pada WSL2 Ubuntu, 18 CPU logis (9 fisik), RAM 8,2 GB. Server di studi kasus berinti 4, jadi perbandingan utama kami dilakukan pada **4 worker**. Hasil dengan worker lebih banyak dipakai untuk melihat perilaku pada mesin yang lebih besar.
+Python 3.14.4 (GIL aktif) pada WSL2 Ubuntu, Intel Core Ultra 5 125H, 18 CPU logis, 14 core fisik menurut Task Manager Windows (psutil di WSL membaca 9), RAM WSL 8,2 GB. Eksperimen dijalankan dengan laptop memakai baterai (tanpa charger); mode daya, suhu, dan frekuensi CPU tidak dicatat, sehingga bisa memengaruhi waktu absolut dan variasi antarulangan. Server di studi kasus berinti 4, jadi perbandingan utama kami dilakukan pada **4 worker**. Hasil dengan worker lebih banyak dipakai untuk melihat perilaku pada mesin yang lebih besar.
 
 ## Dokumentasi program
 
